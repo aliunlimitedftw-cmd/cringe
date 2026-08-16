@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🔥 100% PURE POGGERS ENERGY 🔥</title>
+  <style>
+    :root {
+      --neon-magenta: #ff007f;
+      --neon-cyan: #00f3ff;
+      --neon-lime: #39ff14;
+      --neon-yellow: #ffe600;
+      --bg-dark: #0a0017;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: #fff;
+      font-family: "Comic Sans MS", "Chalkboard SE", "Comic Neue", cursive, sans-serif;
+      overflow-x: hidden;
+      cursor: crosshair;
+    }
+
+    /* Scanline overlay */
+    .scanlines {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: linear-gradient(
+        to bottom,
+        rgba(255,255,255,0),
+        rgba(255,255,255,0) 50%,
+        rgba(0, 0, 0, 0.4) 50%,
+        rgba(0, 0, 0, 0.4)
+      );
+      background-size: 100% 4px;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* Parallax Viewport Container */
+    .parallax-container {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Background Retro Grid */
+    .retro-grid {
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: 
+        linear-gradient(to right, rgba(0, 243, 255, 0.15) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 0, 127, 0.15) 1px, transparent 1px);
+      background-size: 50px 50px;
+      transform: perspective(600px) rotateX(60deg);
+      pointer-events: none;
+      z-index: 1;
+      animation: gridScroll 12s linear infinite;
+    }
+
+    @keyframes gridScroll {
+      0% { transform: perspective(600px) rotateX(60deg) translateY(0); }
+      100% { transform: perspective(600px) rotateX(60deg) translateY(50px); }
+    }
+
+    /* Floating Parallax Layers */
+    .parallax-layer {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .layer-back { z-index: 2; }
+    .layer-mid { z-index: 3; }
+    .layer-fore { z-index: 4; }
+    .layer-ui { z-index: 5; pointer-events: auto; }
+
+    /* Meme Floating Elements */
+    .floating-item {
+      position: absolute;
+      user-select: none;
+      font-weight: 900;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 2px 2px 0px #000;
+      transition: transform 0.1s ease-out;
+    }
+
+    .pog-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 20px;
+      border-radius: 50px;
+      background: linear-gradient(45deg, var(--neon-magenta), var(--neon-cyan));
+      border: 3px dashed var(--neon-yellow);
+      color: #fff;
+      font-size: 1.5rem;
+      animation: pulse 1.5s infinite alternate ease-in-out;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1) rotate(-3deg); filter: hue-rotate(0deg); }
+      100% { transform: scale(1.15) rotate(5deg); filter: hue-rotate(360deg); }
+    }
+
+    /* Hero Section Content */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 8vw, 6rem);
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: var(--neon-yellow);
+      text-shadow: 
+        4px 4px 0px var(--neon-magenta),
+        -4px -4px 0px var(--neon-cyan),
+        0 0 25px rgba(255, 230, 0, 0.8);
+      animation: glitch 2s infinite steps(2);
+    }
+
+    @keyframes glitch {
+      0% { transform: translate(0); }
+      20% { transform: translate(-3px, 3px); }
+      40% { transform: translate(-3px, -3px); }
+      60% { transform: translate(3px, 3px); }
+      80% { transform: translate(3px, -3px); }
+      100% { transform: translate(0); }
+    }
+
+    .hero-subtitle {
+      font-size: 1.4rem;
+      background: rgba(0, 0, 0, 0.7);
+      padding: 8px 18px;
+      border: 2px solid var(--neon-lime);
+      color: var(--neon-lime);
+      margin-top: 1rem;
+      box-shadow: 0 0 15px var(--neon-lime);
+    }
+
+    /* Controls & Pog Counter */
+    .hype-panel {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .cringe-btn {
+      background: linear-gradient(135deg, var(--neon-magenta), #7928ca);
+      color: #fff;
+      font-size: 1.3rem;
+      font-weight: bold;
+      font-family: inherit;
+      padding: 16px 36px;
+      border: 4px solid var(--neon-yellow);
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 0 20px var(--neon-magenta), 6px 6px 0px var(--neon-cyan);
+      transition: all 0.1s ease;
+      text-transform: uppercase;
+    }
+
+    .cringe-btn:hover {
+      transform: translate(-3px, -3px) scale(1.05);
+      box-shadow: 0 0 35px var(--neon-yellow), 9px 9px 0px var(--neon-magenta);
+    }
+
+    .cringe-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 2px 2px 0px var(--neon-cyan);
+    }
+
+    .counter-display {
+      font-size: 1.6rem;
+      color: var(--neon-cyan);
+      text-shadow: 0 0 10px var(--neon-cyan);
+    }
+
+    /* Floating Twitch Marquee */
+    .chat-ticker {
+      position: absolute;
+      bottom: 20px;
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.85);
+      border-top: 2px solid var(--neon-magenta);
+      border-bottom: 2px solid var(--neon-magenta);
+      padding: 8px 0;
+      font-size: 1.2rem;
+      color: #fff;
+    }
+
+    .ticker-content {
+      display: inline-block;
+      animation: ticker 18s linear infinite;
+    }
+
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Content Cards Section */
+    .content-section {
+      position: relative;
+      z-index: 10;
+      padding: 6rem 2rem;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      background: linear-gradient(to bottom, transparent, #15002b 30%, #0a0017);
+    }
+
+    .card {
+      background: rgba(20, 0, 40, 0.75);
+      border: 3px solid var(--neon-cyan);
+      border-radius: 16px;
+      padding: 2rem;
+      width: 320px;
+      box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+      backdrop-filter: blur(8px);
+      transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      transform-style: preserve-3d;
+    }
+
+    .card h3 {
+      color: var(--neon-yellow);
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+
+    .card p {
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #e0e0e0;
+    }
+
+    /* Particles generated dynamically */
+    .particle {
+      position: absolute;
+      pointer-events: none;
+      font-size: 2rem;
+      animation: flyUp 1.2s ease-out forwards;
+      z-index: 100;
+    }
+
+    @keyframes flyUp {
+      0% { transform: translate(0, 0) scale(0.6) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.4) rotate(var(--tr)); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scanlines"></div>
+
+  <div class="parallax-container" id="parallaxBox">
+    <div class="retro-grid"></div>
+
+    <!-- Deep Background Layer -->
+    <div class="parallax-layer layer-back" data-speed="0.2">
+      <div class="floating-item" style="top: 15%; left: 10%; font-size: 3rem;">🌟</div>
+      <div class="floating-item" style="top: 70%; left: 80%; font-size: 4rem;">🔺</div>
+      <div class="floating-item" style="top: 25%; left: 85%; font-size: 3.5rem;">🛸</div>
+      <div class="floating-item" style="top: 80%; left: 15%; font-size: 2.5rem;">👾</div>
+    </div>
+
+    <!-- Midground Layer -->
+    <div class="parallax-layer layer-mid" data-speed="0.5">
+      <div class="floating-item pog-badge" style="top: 20%; left: 75%;">😲 POGGERS</div>
+      <div class="floating-item pog-badge" style="top: 65%; left: 8%; background: linear-gradient(45deg, #ffe600, #ff007f);">🔥 CRINGE OVERLOAD</div>
+      <div class="floating-item" style="top: 40%; left: 5%; font-size: 2.8rem; filter: drop-shadow(0 0 10px #39ff14);">🐸 PEPE VIBES</div>
+      <div class="floating-item" style="top: 30%; left: 80%; font-size: 2rem; color: var(--neon-lime);">[MLG NO-SCOPE]</div>
+    </div>
+
+    <!-- Foreground Layer -->
+    <div class="parallax-layer layer-fore" data-speed="0.9">
+      <div class="floating-item" style="top: 10%; left: 45%; font-size: 3.5rem;">🎉</div>
+      <div class="floating-item" style="top: 75%; left: 55%; font-size: 3.2rem;">💥</div>
+    </div>
+
+    <!-- Interactive Layer -->
+    <div class="parallax-layer layer-ui">
+      <section class="hero">
+        <h1 class="hero-title">POGCHAMP<br>HYPER-ZONE</h1>
+        <p class="hero-subtitle">⚡ MAXIMUM PARALLAX • 0% CHILL • 100% MEME ⚡</p>
+
+        <div class="hype-panel">
+          <button class="cringe-btn" id="pogBtn">💥 SMASH FOR HYPED POGS 💥</button>
+          <div class="counter-display">
+            HYPE LEVEL: <span id="counter">9001</span> POGS
+          </div>
+        </div>
+
+        <div class="chat-ticker">
+          <div class="ticker-content">
+            xX_PogMaster_Xx: POG POG POG • MemeQueen99: IS THIS CANON?! • DogeKing: MUCH PARALLAX VERY CRINGE • 360Sniper: MOM GET THE CAMERA • KappaPride: PogChamp PogChamp PogChamp • 
+            xX_PogMaster_Xx: POG POG POG • MemeQueen99: IS THIS CANON?! • DogeKing: MUCH PARALLAX VERY CRINGE • 360Sniper: MOM GET THE CAMERA • KappaPride: PogChamp PogChamp PogChamp •
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Content Section with 3D Mouse Parallax Tilt -->
+  <section class="content-section">
+    <div class="card" data-tilt>
+      <h3>🎮 3D Tilt Synergy</h3>
+      <p>Hover over this card to activate ultra-responsive perspective matrix shaders. Pure gamer aesthetic calibrated directly for high-octane scrolling.</p>
+    </div>
+
+    <div class="card" data-tilt>
+      <h3>🔊 Synth Soundwaves</h3>
+      <p>Every click synthesizes authentic 8-bit sound bursts via Web Audio API without loading external media clips. Ear-crunching fidelity guaranteed.</p>
+    </div>
+
+    <div class="card" data-tilt>
+      <h3>✨ Multi-Depth Matrix</h3>
+      <p>Scroll up and down or drag your cursor across the window to observe independent background, midground, and foreground translation factors.</p>
+    </div>
+  </section>
+
+  <script>
+    // --- 1. Synthesized 8-Bit SFX via Web Audio API ---
+    let audioCtx = null;
+
+    function playHypeSound() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.15);
+
+      gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.15);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.15);
+    }
+
+    // --- 2. Mouse & Scroll Parallax Engine ---
+    const layers = document.querySelectorAll('.parallax-layer[data-speed]');
+    let mouseX = 0;
+    let mouseY = 0;
+    let targetX = 0;
+    let targetY = 0;
+
+    window.addEventListener('mousemove', (e) => {
+      const { innerWidth, innerHeight } = window;
+      targetX = (e.clientX - innerWidth / 2) / (innerWidth / 2);
+      targetY = (e.clientY - innerHeight / 2) / (innerHeight / 2);
+    });
+
+    function renderParallax() {
+      // Smooth interpolation (lerp)
+      mouseX += (targetX - mouseX) * 0.08;
+      mouseY += (targetY - mouseY) * 0.08;
+
+      const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+
+      layers.forEach((layer) => {
+        const speed = parseFloat(layer.getAttribute('data-speed')) || 0.1;
+        const xOffset = mouseX * speed * 60;
+        const yOffset = (mouseY * speed * 60) - (scrollY * speed * 0.8);
+        layer.style.transform = `translate3d(${xOffset}px, ${yOffset}px, 0)`;
+      });
+
+      requestAnimationFrame(renderParallax);
+    }
+    requestAnimationFrame(renderParallax);
+
+    // --- 3. Interactive Button Particles & Pog Counter ---
+    const pogBtn = document.getElementById('pogBtn');
+    const counterEl = document.getElementById('counter');
+    let hypeCount = 9001;
+    const emotes = ['😲', '🔥', '💥', '✨', '👾', '🚀', '⚡'];
+
+    pogBtn.addEventListener('click', (e) => {
+      hypeCount += 420;
+      counterEl.textContent = hypeCount.toLocaleString();
+      playHypeSound();
+
+      // Spawn floating explosion emojis
+      for (let i = 0; i < 12; i++) {
+        createParticle(e.clientX, e.clientY);
+      }
+    });
+
+    function createParticle(x, y) {
+      const particle = document.createElement('div');
+      particle.className = 'particle';
+      particle.textContent = emotes[Math.floor(Math.random() * emotes.length)];
+
+      const tx = (Math.random() - 0.5) * 300 + 'px';
+      const ty = (Math.random() - 0.8) * 300 + 'px';
+      const tr = (Math.random() - 0.5) * 720 + 'deg';
+
+      particle.style.left = `${x}px`;
+      particle.style.top = `${y}px`;
+      particle.style.setProperty('--tx', tx);
+      particle.style.setProperty('--ty', ty);
+      particle.style.setProperty('--tr', tr);
+
+      document.body.appendChild(particle);
+      setTimeout(() => particle.remove(), 1200);
+    }
+
+    // --- 4. 3D Tilt Effect on Cards ---
+    const cards = document.querySelectorAll('[data-tilt]');
+    cards.forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        const rotX = -(y / (rect.height / 2)) * 15;
+        const rotY = (x / (rect.width / 2)) * 15;
+        card.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(1.04)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)';
+      });
+    });
+  </script>
+</body>
+</html>
